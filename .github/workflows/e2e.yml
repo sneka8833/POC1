@@ -1,0 +1,252 @@
+name: End-to-end tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chromium:
+    name: Chromium
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium and system dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Chromium tests
+        id: test
+        run: npm run test:chromium
+        env:
+          SAUCEDEMO_USERNAME: ${{ secrets.SAUCEDEMO_USERNAME }}
+          SAUCEDEMO_PASSWORD: ${{ secrets.SAUCEDEMO_PASSWORD }}
+
+      - name: Write execution metadata
+        if: always()
+        env:
+          BROWSER_NAME: Chromium
+          WORKFLOW_RUN_ID: ${{ github.run_id }}
+          GIT_COMMIT_SHA: ${{ github.sha }}
+          GIT_REF: ${{ github.ref }}
+          TEST_OUTCOME: ${{ steps.test.outcome || 'not_run' }}
+        run: |
+          mkdir -p test-results
+          {
+            printf 'Browser: %s\n' "$BROWSER_NAME"
+            printf 'Workflow run ID: %s\n' "$WORKFLOW_RUN_ID"
+            printf 'Git commit SHA: %s\n' "$GIT_COMMIT_SHA"
+            printf 'Git branch or ref: %s\n' "$GIT_REF"
+            printf 'Test execution outcome: %s\n' "$TEST_OUTCOME"
+          } > test-results/execution-metadata.txt
+
+      - name: Add Chromium execution summary
+        if: always()
+        env:
+          BROWSER_NAME: Chromium
+          WORKFLOW_RUN_ID: ${{ github.run_id }}
+          GIT_COMMIT_SHA: ${{ github.sha }}
+          GIT_REF: ${{ github.ref }}
+          TEST_OUTCOME: ${{ steps.test.outcome || 'not_run' }}
+        run: |
+          {
+            printf '### %s test results\n' "$BROWSER_NAME"
+            printf -- '- Outcome: %s\n' "$TEST_OUTCOME"
+            printf -- '- Workflow run ID: %s\n' "$WORKFLOW_RUN_ID"
+            printf -- '- Commit: `%s`\n' "$GIT_COMMIT_SHA"
+            printf -- '- Ref: `%s`\n' "$GIT_REF"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Chromium HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromium-playwright-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: playwright-report/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload Chromium test results and failure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromium-test-results-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: warn
+          retention-days: 14
+
+  firefox:
+    name: Firefox
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Firefox and system dependencies
+        run: npx playwright install --with-deps firefox
+
+      - name: Run Firefox tests
+        id: test
+        run: npm run test:firefox
+        env:
+          SAUCEDEMO_USERNAME: ${{ secrets.SAUCEDEMO_USERNAME }}
+          SAUCEDEMO_PASSWORD: ${{ secrets.SAUCEDEMO_PASSWORD }}
+
+      - name: Write execution metadata
+        if: always()
+        env:
+          BROWSER_NAME: Firefox
+          WORKFLOW_RUN_ID: ${{ github.run_id }}
+          GIT_COMMIT_SHA: ${{ github.sha }}
+          GIT_REF: ${{ github.ref }}
+          TEST_OUTCOME: ${{ steps.test.outcome || 'not_run' }}
+        run: |
+          mkdir -p test-results
+          {
+            printf 'Browser: %s\n' "$BROWSER_NAME"
+            printf 'Workflow run ID: %s\n' "$WORKFLOW_RUN_ID"
+            printf 'Git commit SHA: %s\n' "$GIT_COMMIT_SHA"
+            printf 'Git branch or ref: %s\n' "$GIT_REF"
+            printf 'Test execution outcome: %s\n' "$TEST_OUTCOME"
+          } > test-results/execution-metadata.txt
+
+      - name: Add Firefox execution summary
+        if: always()
+        env:
+          BROWSER_NAME: Firefox
+          WORKFLOW_RUN_ID: ${{ github.run_id }}
+          GIT_COMMIT_SHA: ${{ github.sha }}
+          GIT_REF: ${{ github.ref }}
+          TEST_OUTCOME: ${{ steps.test.outcome || 'not_run' }}
+        run: |
+          {
+            printf '### %s test results\n' "$BROWSER_NAME"
+            printf -- '- Outcome: %s\n' "$TEST_OUTCOME"
+            printf -- '- Workflow run ID: %s\n' "$WORKFLOW_RUN_ID"
+            printf -- '- Commit: `%s`\n' "$GIT_COMMIT_SHA"
+            printf -- '- Ref: `%s`\n' "$GIT_REF"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Firefox HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: firefox-playwright-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: playwright-report/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload Firefox test results and failure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: firefox-test-results-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: warn
+          retention-days: 14
+
+  webkit:
+    name: WebKit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install WebKit and system dependencies
+        run: npx playwright install --with-deps webkit
+
+      - name: Run WebKit tests
+        id: test
+        run: npm run test:webkit
+        env:
+          SAUCEDEMO_USERNAME: ${{ secrets.SAUCEDEMO_USERNAME }}
+          SAUCEDEMO_PASSWORD: ${{ secrets.SAUCEDEMO_PASSWORD }}
+
+      - name: Write execution metadata
+        if: always()
+        env:
+          BROWSER_NAME: WebKit
+          WORKFLOW_RUN_ID: ${{ github.run_id }}
+          GIT_COMMIT_SHA: ${{ github.sha }}
+          GIT_REF: ${{ github.ref }}
+          TEST_OUTCOME: ${{ steps.test.outcome || 'not_run' }}
+        run: |
+          mkdir -p test-results
+          {
+            printf 'Browser: %s\n' "$BROWSER_NAME"
+            printf 'Workflow run ID: %s\n' "$WORKFLOW_RUN_ID"
+            printf 'Git commit SHA: %s\n' "$GIT_COMMIT_SHA"
+            printf 'Git branch or ref: %s\n' "$GIT_REF"
+            printf 'Test execution outcome: %s\n' "$TEST_OUTCOME"
+          } > test-results/execution-metadata.txt
+
+      - name: Add WebKit execution summary
+        if: always()
+        env:
+          BROWSER_NAME: WebKit
+          WORKFLOW_RUN_ID: ${{ github.run_id }}
+          GIT_COMMIT_SHA: ${{ github.sha }}
+          GIT_REF: ${{ github.ref }}
+          TEST_OUTCOME: ${{ steps.test.outcome || 'not_run' }}
+        run: |
+          {
+            printf '### %s test results\n' "$BROWSER_NAME"
+            printf -- '- Outcome: %s\n' "$TEST_OUTCOME"
+            printf -- '- Workflow run ID: %s\n' "$WORKFLOW_RUN_ID"
+            printf -- '- Commit: `%s`\n' "$GIT_COMMIT_SHA"
+            printf -- '- Ref: `%s`\n' "$GIT_REF"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload WebKit HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: webkit-playwright-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: playwright-report/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload WebKit test results and failure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: webkit-test-results-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: warn
+          retention-days: 14
