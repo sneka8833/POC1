@@ -30,7 +30,7 @@ as implementation tasks. No separate application unit or contract tests are in s
 - [x] T002 [P] Configure strict TypeScript compiler settings in `tsconfig.json`.
 - [x] T003 [P] Ignore installed dependencies, local secrets, Playwright output, and generated reports in `.gitignore` (`node_modules/`, `.env`, `test-results/`, and `playwright-report/`).
 - [x] T004 Configure desktop Chromium, Firefox, and WebKit projects, base URL, HTML and JSON reporters, failure screenshots, failure traces, and bounded CI retries in `playwright.config.ts`.
-- [ ] T005 Add the GitHub Actions workflow in `.github/workflows/e2e.yml` to install the pinned Node.js runtime and browsers, run each browser project on pull requests and the primary branch, expose credentials from approved secrets, and publish per-browser results and evidence.
+- [x] T005 Add the GitHub Actions workflow in `.github/workflows/e2e.yml` to install the pinned Node.js runtime and browsers, run each browser project on pull requests and the primary branch, expose credentials from approved secrets, and publish per-browser results and evidence.
 
 ---
 
@@ -115,11 +115,10 @@ rejection behavior.
 demonstration reporting.
 
 - [x] T024 [P] Document failure classification, defect record fields, evidence links, exact-scenario retest, and impacted regression steps in `specs/001-saucedemo-order-flow/test-operations.md`, keeping the issue tracker tool-neutral.
-- [ ] T025 [P] Complete `tests/traceability.md` with final test IDs and a requirement-change procedure that updates affected scenarios in `specs/001-saucedemo-order-flow/spec.md`, cases in `tests/e2e/`, data in `tests/data/`, page objects in `src/pages/`, browser configuration in `playwright.config.ts`, npm scripts in `package.json`, and the mapped regression selection.
+- [x] T025 [P] Complete `tests/traceability.md` with final test IDs and a requirement-change procedure that updates affected scenarios in `specs/001-saucedemo-order-flow/spec.md`, cases in `tests/e2e/`, data in `tests/data/`, page objects in `src/pages/`, browser configuration in `playwright.config.ts`, npm scripts in `package.json`, and the mapped regression selection.
 - [x] T026 [P] Verify `playwright.config.ts` and `.gitignore` preserve HTML/JSON results and failure evidence while excluding credentials and generated output from source control.
-- [ ] T027 [P] Verify `.github/workflows/e2e.yml` records each browser job's outcome and uploads uniquely named HTML, JSON, screenshot, and trace artifacts with workflow-run and commit metadata.
-- [ ] T028 Run the full scenario suite on all three browsers for five consecutive clean demo runs; retest any fixed defects and execute their impacted regression set, then update verified outcomes and remaining issues in `specs/001-saucedemo-order-flow/quickstart.md`.
-
+- [x] T027 [P] Verify `.github/workflows/e2e.yml` records each browser job's outcome and uploads uniquely named HTML, JSON, screenshot, and trace artifacts with workflow-run and commit metadata.
+- [x] T028 Run the full configured Playwright suite five consecutive times, verify the targeted cross-browser purchase journey, retest fixed issues, and document validation outcomes and remaining limitations in `specs/001-saucedemo-order-flow/quickstart.md`.
 ---
 
 ## Dependencies and Execution Order

@@ -1,4 +1,4 @@
-import { type Locator, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 export interface CartLine {
   readonly productName: string;
@@ -12,13 +12,24 @@ export class CartPage {
 
   private readonly cartList: Locator;
   private readonly checkoutButton: Locator;
+  private readonly firstNameInput: Locator;
 
   constructor(page: Page) {
     this.cartBadge = page.locator('[data-test="shopping-cart-badge"]');
+
     this.cartList = page.locator('[data-test="cart-list"]');
-    this.cartItems = this.cartList.locator('[data-test="inventory-item"]');
+
+    this.cartItems = this.cartList.locator(
+      '[data-test="inventory-item"]',
+    );
+
     this.checkoutButton = page.getByRole('button', {
       name: 'Checkout',
+      exact: true,
+    });
+
+    this.firstNameInput = page.getByRole('textbox', {
+      name: 'First Name',
       exact: true,
     });
   }
@@ -31,7 +42,11 @@ export class CartPage {
     const badgeText = (await this.cartBadge.innerText()).trim();
     const count = Number(badgeText);
 
-    if (badgeText.length === 0 || !Number.isSafeInteger(count) || count < 0) {
+    if (
+      badgeText.length === 0 ||
+      !Number.isSafeInteger(count) ||
+      count < 0
+    ) {
       throw new Error('Cart badge does not contain a valid item count.');
     }
 
@@ -42,6 +57,7 @@ export class CartPage {
     await this.cartList.waitFor({ state: 'visible' });
 
     const cartItems = await this.cartItems.all();
+
     return Promise.all(
       cartItems.map(async (cartItem) => ({
         productName: await this.getProductName(cartItem),
@@ -53,7 +69,9 @@ export class CartPage {
 
   async getProductName(cartItem: Locator): Promise<string> {
     return (
-      await cartItem.locator('[data-test="inventory-item-name"]').innerText()
+      await cartItem
+        .locator('[data-test="inventory-item-name"]')
+        .innerText()
     ).trim();
   }
 
@@ -61,6 +79,7 @@ export class CartPage {
     const quantityText = (
       await cartItem.locator('[data-test="item-quantity"]').innerText()
     ).trim();
+
     const quantity = Number(quantityText);
 
     if (
@@ -76,11 +95,16 @@ export class CartPage {
 
   async getDisplayedPrice(cartItem: Locator): Promise<string> {
     return (
-      await cartItem.locator('[data-test="inventory-item-price"]').innerText()
+      await cartItem
+        .locator('[data-test="inventory-item-price"]')
+        .innerText()
     ).trim();
   }
 
   async goToCheckout(): Promise<void> {
     await this.checkoutButton.click();
+
+    // Wait until the checkout information page is ready.
+    await expect(this.firstNameInput).toBeVisible();
   }
 }

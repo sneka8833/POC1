@@ -1,4 +1,4 @@
-import { type Locator, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 export interface CheckoutInformation {
   readonly firstName: string;
@@ -20,22 +20,27 @@ export class CheckoutInformationPage {
       name: 'First Name',
       exact: true,
     });
+
     this.lastNameInput = page.getByRole('textbox', {
       name: 'Last Name',
       exact: true,
     });
+
     this.postalCodeInput = page.getByRole('textbox', {
       name: 'Zip/Postal Code',
       exact: true,
     });
+
     this.continueButton = page.getByRole('button', {
       name: 'Continue',
       exact: true,
     });
+
     this.cancelButton = page.getByRole('button', {
       name: 'Cancel',
       exact: true,
     });
+
     this.validationError = page.getByRole('alert');
   }
 
@@ -43,8 +48,13 @@ export class CheckoutInformationPage {
     information: CheckoutInformation,
   ): Promise<void> {
     await this.firstNameInput.fill(information.firstName);
+    await expect(this.firstNameInput).toHaveValue(information.firstName);
+
     await this.lastNameInput.fill(information.lastName);
+    await expect(this.lastNameInput).toHaveValue(information.lastName);
+
     await this.postalCodeInput.fill(information.postalCode);
+    await expect(this.postalCodeInput).toHaveValue(information.postalCode);
   }
 
   async continue(): Promise<void> {
