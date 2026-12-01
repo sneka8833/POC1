@@ -3,10 +3,11 @@
 **Feature**: [SauceDemo Order Flow](../spec.md)
 **Plan**: [Implementation Plan](../plan.md)
 **Created**: 2026-11-30
-**Scope**: All 18 approved scenarios run on desktop Chromium. The complete successful
-journey (SD-CROSS-001) also runs on desktop Firefox and WebKit. The proposed
-product-removal scenarios are unapproved and excluded from execution. No automation
-scripts are included.
+**Scope**: The 18 approved scenarios are defined for desktop Chromium, Firefox, and WebKit.
+All implemented and executable scenarios run across all three browser projects.
+SD-LOGIN-003 (locked-out account) remains skipped until an approved test fixture is available.
+The proposed product-removal scenarios are unapproved and excluded from execution.
+No automation scripts are included.
 
 ## Test Data and Execution Notes
 
@@ -80,7 +81,8 @@ that defines single-item removal, last-item removal, and cart-indicator behavior
 - Checkout boundary coverage exercises each required field missing individually, all
   required fields missing together, and the progressive submission sequence in
   SD-CHK-007. No postal-code format, character, or length rule is asserted.
-- All approved scenarios run on Chromium. Only SD-CROSS-001 also runs on Firefox and
-  WebKit; supporting negative and boundary scenarios run on Chromium only.
+- All implemented and executable approved scenarios run on desktop Chromium, Firefox, and WebKit.
+  SD-LOGIN-003 remains skipped until an approved locked-out account fixture is available;
+  skipped tests must be reported separately and never counted as passed.
 - These are test scenarios only; no Playwright scripts or implementation files are
   generated.

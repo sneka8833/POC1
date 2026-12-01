@@ -15,6 +15,9 @@
 - Q: Should only the successful purchase journey run across Chromium, Firefox, and WebKit while the other scenarios run on Chromium, or should every in-scope scenario run on all three browsers? → A: Run the complete successful purchase journey on all three browsers and the remaining scenarios on Chromium.
 - Q: Which checkout-validation submissions should the approved scenarios require: all fields empty plus each single-field omission with the other two populated, or a progressive sequence that starts empty and then fills first name followed by last name? → A: Include both sets of submissions: the progressive sequence and each required field omitted individually while the other two fields are populated.
 
+### Session 2026-12-01
+
+- Q: Should the expanded automation coverage continue to run only selected scenarios across Chromium, Firefox, and WebKit, or should all implemented and executable in-scope scenarios run across all three browsers? → A: Run all implemented and executable in-scope scenarios across desktop Chromium, Firefox, and WebKit. Keep the locked-out account scenario skipped until an approved test account fixture is available, and report skipped tests separately from passed tests.
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Complete an Order (Priority: P1)
@@ -140,9 +143,11 @@ information with required fields missing one at a time.
   the cart empty.
 - **FR-010**: Rejected sign-in and checkout submissions MUST display a user-visible
   error and MUST not advance the user to the next journey stage.
-- **FR-011**: The successful end-to-end purchase journey MUST be verified on desktop
-  Chromium, Firefox, and WebKit. All other in-scope positive, negative, and boundary
-  scenarios MUST run on desktop Chromium only. Mobile viewport coverage is out of scope.
+- **FR-011**: All implemented and executable in-scope positive, negative, and boundary
+  scenarios MUST run on desktop Chromium, Firefox, and WebKit. The locked-out account
+  scenario remains skipped until an approved locked-out account fixture is available.
+  Data-dependent scenarios that have no applicable test data must be reported as skipped,
+  not passed. Mobile viewport coverage is out of scope.
 
 ### Positive Scenarios
 
