@@ -11,12 +11,7 @@ test('SD-LOGIN-002 - Incorrect password is rejected', async ({
   loginPage,
   inventoryPage,
   standardAccount,
-}, testInfo) => {
-  test.skip(
-    testInfo.project.name !== 'chromium',
-    'T022 rejected sign-in scenarios run on Chromium only.',
-  );
-
+}) => {
   await page.goto('/');
   await loginPage.signIn({
     username: standardAccount.username,
@@ -31,12 +26,7 @@ test('SD-LOGIN-002 - Incorrect password is rejected', async ({
 
 test('SD-LOGIN-003 - Locked-out account is rejected', async ({
   lockedOutAccount,
-}, testInfo) => {
-  test.skip(
-    testInfo.project.name !== 'chromium',
-    'T022 rejected sign-in scenarios run on Chromium only.',
-  );
-
+}) => {
   test.skip(true, lockedOutAccount.reason);
 });
 
@@ -88,24 +78,16 @@ async function verifyIncompleteCheckout(
   await expect(checkoutOverviewPage.overviewItems).toHaveCount(0);
 }
 
-test('SD-CHK-001 - First name missing', async (
-  {
-    page,
-    loginPage,
-    inventoryPage,
-    cartPage,
-    checkoutInformationPage,
-    checkoutOverviewPage,
-    standardAccount,
-    checkoutData,
-  },
-  testInfo,
-) => {
-  test.skip(
-    testInfo.project.name !== 'chromium',
-    'T023 checkout validation scenarios run on Chromium only.',
-  );
-
+test('SD-CHK-001 - First name missing', async ({
+  page,
+  loginPage,
+  inventoryPage,
+  cartPage,
+  checkoutInformationPage,
+  checkoutOverviewPage,
+  standardAccount,
+  checkoutData,
+}) => {
   await reachCheckoutInformation({
     page,
     loginPage,
@@ -126,24 +108,16 @@ test('SD-CHK-001 - First name missing', async (
   );
 });
 
-test('SD-CHK-002 - Last name missing', async (
-  {
-    page,
-    loginPage,
-    inventoryPage,
-    cartPage,
-    checkoutInformationPage,
-    checkoutOverviewPage,
-    standardAccount,
-    checkoutData,
-  },
-  testInfo,
-) => {
-  test.skip(
-    testInfo.project.name !== 'chromium',
-    'T023 checkout validation scenarios run on Chromium only.',
-  );
-
+test('SD-CHK-002 - Last name missing', async ({
+  page,
+  loginPage,
+  inventoryPage,
+  cartPage,
+  checkoutInformationPage,
+  checkoutOverviewPage,
+  standardAccount,
+  checkoutData,
+}) => {
   await reachCheckoutInformation({
     page,
     loginPage,
@@ -164,24 +138,16 @@ test('SD-CHK-002 - Last name missing', async (
   );
 });
 
-test('SD-CHK-003 - Postal code missing', async (
-  {
-    page,
-    loginPage,
-    inventoryPage,
-    cartPage,
-    checkoutInformationPage,
-    checkoutOverviewPage,
-    standardAccount,
-    checkoutData,
-  },
-  testInfo,
-) => {
-  test.skip(
-    testInfo.project.name !== 'chromium',
-    'T023 checkout validation scenarios run on Chromium only.',
-  );
-
+test('SD-CHK-003 - Postal code missing', async ({
+  page,
+  loginPage,
+  inventoryPage,
+  cartPage,
+  checkoutInformationPage,
+  checkoutOverviewPage,
+  standardAccount,
+  checkoutData,
+}) => {
   await reachCheckoutInformation({
     page,
     loginPage,
@@ -202,23 +168,15 @@ test('SD-CHK-003 - Postal code missing', async (
   );
 });
 
-test('SD-CHK-004 - All checkout fields empty', async (
-  {
-    page,
-    loginPage,
-    inventoryPage,
-    cartPage,
-    checkoutInformationPage,
-    checkoutOverviewPage,
-    standardAccount,
-  },
-  testInfo,
-) => {
-  test.skip(
-    testInfo.project.name !== 'chromium',
-    'T023 checkout validation scenarios run on Chromium only.',
-  );
-
+test('SD-CHK-004 - All checkout fields empty', async ({
+  page,
+  loginPage,
+  inventoryPage,
+  cartPage,
+  checkoutInformationPage,
+  checkoutOverviewPage,
+  standardAccount,
+}) => {
   await reachCheckoutInformation({
     page,
     loginPage,
@@ -234,24 +192,16 @@ test('SD-CHK-004 - All checkout fields empty', async (
   );
 });
 
-test('SD-CHK-007 - Progressive checkout validation', async (
-  {
-    page,
-    loginPage,
-    inventoryPage,
-    cartPage,
-    checkoutInformationPage,
-    checkoutOverviewPage,
-    standardAccount,
-    checkoutData,
-  },
-  testInfo,
-) => {
-  test.skip(
-    testInfo.project.name !== 'chromium',
-    'T023 checkout validation scenarios run on Chromium only.',
-  );
-
+test('SD-CHK-007 - Progressive checkout validation', async ({
+  page,
+  loginPage,
+  inventoryPage,
+  cartPage,
+  checkoutInformationPage,
+  checkoutOverviewPage,
+  standardAccount,
+  checkoutData,
+}) => {
   await reachCheckoutInformation({
     page,
     loginPage,

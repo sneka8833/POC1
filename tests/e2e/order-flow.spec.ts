@@ -5,12 +5,7 @@ test('SD-LOGIN-001 — Verify valid credentials reach the product listing', asyn
   loginPage,
   inventoryPage,
   standardAccount,
-}, testInfo) => {
-  test.skip(
-    testInfo.project.name !== 'chromium',
-    'SD-LOGIN-001 runs on Chromium only.',
-  );
-
+}) => {
   await page.goto('/');
 
   await expect(loginPage.usernameInput).toBeAttached();
@@ -31,12 +26,7 @@ test('SD-CART-002 — Verify cart details for multiple selected products', async
   inventoryPage,
   cartPage,
   standardAccount,
-}, testInfo) => {
-  test.skip(
-    testInfo.project.name !== 'chromium',
-    'SD-CART-002 runs on Chromium only.',
-  );
-
+}) => {
   await page.goto('/');
 
   await loginPage.signIn({

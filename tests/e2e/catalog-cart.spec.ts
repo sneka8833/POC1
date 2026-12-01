@@ -2,15 +2,7 @@ import { test, expect } from '../../src/fixtures/test.js';
 import type { InventoryPage } from '../../src/pages/InventoryPage.js';
 
 test.beforeEach(
-  async (
-    { page, loginPage, inventoryPage, standardAccount },
-    testInfo,
-  ) => {
-    test.skip(
-      testInfo.project.name !== 'chromium',
-      'T020 inventory sorting scenarios run on Chromium only.',
-    );
-
+  async ({ page, loginPage, inventoryPage, standardAccount }) => {
     await page.goto('/');
 
     await loginPage.signIn({
