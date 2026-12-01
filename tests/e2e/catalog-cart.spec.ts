@@ -1,18 +1,24 @@
 import { test, expect } from '../../src/fixtures/test.js';
 import type { InventoryPage } from '../../src/pages/InventoryPage.js';
 
-test.beforeEach(async ({ page, loginPage, standardAccount }, testInfo) => {
-  test.skip(
-    testInfo.project.name !== 'chromium',
-    'T020 inventory sorting scenarios run on Chromium only.',
-  );
+test.beforeEach(
+  async ({ page, loginPage, inventoryPage, standardAccount }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== 'chromium',
+      'T020 inventory sorting scenarios run on Chromium only.',
+    );
 
-  await page.goto('/');
-  await loginPage.signIn({
-    username: standardAccount.username,
-    password: standardAccount.password,
-  });
-});
+    await page.goto('/');
+
+    await loginPage.signIn({
+      username: standardAccount.username,
+      password: standardAccount.password,
+    });
+
+    // Wait until the inventory page and product cards are visible.
+    await expect(inventoryPage.productCards.first()).toBeVisible();
+  },
+);
 
 async function readNames(inventoryPage: InventoryPage): Promise<string[]> {
   const products = await inventoryPage.productCards.all();
@@ -44,6 +50,7 @@ async function readProductPrices(
   return productPrices.map(({ productName, displayedPrice }) => {
     const price = Number(displayedPrice.replace(/[$,]/g, '').trim());
     expect(Number.isFinite(price)).toBe(true);
+
     return { productName, price };
   });
 }
@@ -96,6 +103,7 @@ function verifyEqualPricePosition(
   const afterTie = products.slice(lastTieIndex + 1);
 
   expect(tieGroup.every((product) => product.price === tiePrice)).toBe(true);
+
   expect(
     beforeTie.every((product) =>
       direction === 'ascending'
@@ -103,6 +111,7 @@ function verifyEqualPricePosition(
         : product.price > tiePrice,
     ),
   ).toBe(true);
+
   expect(
     afterTie.every((product) =>
       direction === 'ascending'
@@ -112,28 +121,33 @@ function verifyEqualPricePosition(
   ).toBe(true);
 }
 
-test('SD-CAT-001 - Verify available products expose the required details', async ({
-  inventoryPage,
-}) => {
-  const products = await inventoryPage.productCards.all();
-  expect(products.length).toBeGreaterThan(0);
+test(
+  'SD-CAT-001 - Verify available products expose the required details',
+  async ({ inventoryPage }) => {
+    const products = await inventoryPage.productCards.all();
 
-  for (const product of products) {
-    const productName = await inventoryPage.getProductName(product);
-    const displayedPrice = await inventoryPage.getProductPrice(product);
+    // Confirm that products are actually displayed.
+    expect(products.length).toBeGreaterThan(0);
 
-    expect(productName).not.toBe('');
-    expect(displayedPrice).not.toBe('');
-    await expect(
-      product.getByRole('button', { name: 'Add to cart', exact: true }),
-    ).toBeVisible();
-  }
-});
+    for (const product of products) {
+      const productName = await inventoryPage.getProductName(product);
+      const displayedPrice = await inventoryPage.getProductPrice(product);
+
+      expect(productName).not.toBe('');
+      expect(displayedPrice).not.toBe('');
+
+      await expect(
+        product.getByRole('button', { name: 'Add to cart', exact: true }),
+      ).toBeVisible();
+    }
+  },
+);
 
 test('SD-CAT-002 - Name ascending sorting', async ({ inventoryPage }) => {
   await inventoryPage.sortByNameAscending();
 
   const names = await readNames(inventoryPage);
+
   const expectedNames = [...names].sort((left, right) =>
     left.localeCompare(right),
   );
@@ -145,6 +159,7 @@ test('SD-CAT-002 - Name descending sorting', async ({ inventoryPage }) => {
   await inventoryPage.sortByNameDescending();
 
   const names = await readNames(inventoryPage);
+
   const expectedNames = [...names].sort((left, right) =>
     right.localeCompare(left),
   );
@@ -152,31 +167,33 @@ test('SD-CAT-002 - Name descending sorting', async ({ inventoryPage }) => {
   expect(names).toEqual(expectedNames);
 });
 
-test('SD-CAT-002 and SD-CAT-003 - Price ascending sorting and boundaries', async ({
-  inventoryPage,
-}) => {
-  await inventoryPage.sortByPriceAscending();
+test(
+  'SD-CAT-002 and SD-CAT-003 - Price ascending sorting and boundaries',
+  async ({ inventoryPage }) => {
+    await inventoryPage.sortByPriceAscending();
 
-  const prices = await readPrices(inventoryPage);
-  const ascendingPrices = [...prices].sort((left, right) => left - right);
+    const prices = await readPrices(inventoryPage);
+    const ascendingPrices = [...prices].sort((left, right) => left - right);
 
-  expect(prices).toEqual(ascendingPrices);
-  expect(prices[0]).toBe(Math.min(...prices));
-  expect(prices[prices.length - 1]).toBe(Math.max(...prices));
-});
+    expect(prices).toEqual(ascendingPrices);
+    expect(prices[0]).toBe(Math.min(...prices));
+    expect(prices[prices.length - 1]).toBe(Math.max(...prices));
+  },
+);
 
-test('SD-CAT-002 and SD-CAT-004 - Price descending sorting, boundaries and ties', async ({
-  inventoryPage,
-}) => {
-  await inventoryPage.sortByPriceDescending();
+test(
+  'SD-CAT-002 and SD-CAT-004 - Price descending sorting, boundaries and ties',
+  async ({ inventoryPage }) => {
+    await inventoryPage.sortByPriceDescending();
 
-  const prices = await readPrices(inventoryPage);
-  const descendingPrices = [...prices].sort((left, right) => right - left);
+    const prices = await readPrices(inventoryPage);
+    const descendingPrices = [...prices].sort((left, right) => right - left);
 
-  expect(prices).toEqual(descendingPrices);
-  expect(prices[0]).toBe(Math.max(...prices));
-  expect(prices[prices.length - 1]).toBe(Math.min(...prices));
-});
+    expect(prices).toEqual(descendingPrices);
+    expect(prices[0]).toBe(Math.max(...prices));
+    expect(prices[prices.length - 1]).toBe(Math.min(...prices));
+  },
+);
 
 test('SD-CAT-004 - Equal-price products in ascending order', async ({
   inventoryPage,
@@ -185,9 +202,11 @@ test('SD-CAT-004 - Equal-price products in ascending order', async ({
 
   const products = await readProductPrices(inventoryPage);
   const prices = products.map(({ price }) => price);
+
   expect(prices).toEqual([...prices].sort((left, right) => left - right));
 
   const tiePair = findEqualPricePair(products);
+
   test.skip(
     tiePair === undefined,
     'Not applicable: live inventory has no equal-price product pair.',
@@ -210,9 +229,11 @@ test('SD-CAT-004 - Equal-price products in descending order', async ({
 
   const products = await readProductPrices(inventoryPage);
   const prices = products.map(({ price }) => price);
+
   expect(prices).toEqual([...prices].sort((left, right) => right - left));
 
   const tiePair = findEqualPricePair(products);
+
   test.skip(
     tiePair === undefined,
     'Not applicable: live inventory has no equal-price product pair.',
@@ -246,6 +267,7 @@ test('SD-CART-001 - Add one product and verify the cart line', async ({
   expect(await cartPage.getCartBadgeCount()).toBe(1);
 
   const cartLines = await cartPage.getCartLines();
+
   expect(cartLines).toHaveLength(1);
   expect(cartLines[0].productName).toBe(selectedProduct.productName);
   expect(cartLines[0].quantity).toBe(1);
@@ -266,12 +288,14 @@ test('SD-CART-002 - Add two distinct products and verify the cart lines', async 
     })),
   );
 
-  const selectedProducts = liveProducts.filter(
-    (product, index, allProducts) =>
-      allProducts.findIndex(
-        ({ productName }) => productName === product.productName,
-      ) === index,
-  ).slice(0, 2);
+  const selectedProducts = liveProducts
+    .filter(
+      (product, index, allProducts) =>
+        allProducts.findIndex(
+          ({ productName }) => productName === product.productName,
+        ) === index,
+    )
+    .slice(0, 2);
 
   expect(selectedProducts).toHaveLength(2);
 
@@ -284,6 +308,7 @@ test('SD-CART-002 - Add two distinct products and verify the cart lines', async 
   expect(await cartPage.getCartBadgeCount()).toBe(2);
 
   const cartLines = await cartPage.getCartLines();
+
   expect(cartLines).toHaveLength(2);
 
   for (const selectedProduct of selectedProducts) {

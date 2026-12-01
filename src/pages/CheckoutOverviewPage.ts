@@ -15,12 +15,13 @@ export class CheckoutOverviewPage {
   private readonly finishButton: Locator;
 
   constructor(page: Page) {
-    this.overviewItems = page
-      .locator('[data-test="cart-list"]')
-      .locator('[data-test="inventory-item"]');
+    // Locate each product displayed in Checkout Overview.
+    this.overviewItems = page.locator('.cart_list .cart_item');
+
     this.itemTotal = page.getByText(/^Item total:/);
     this.tax = page.getByText(/^Tax:/);
     this.total = page.getByText(/^Total:/);
+
     this.finishButton = page.getByRole('button', {
       name: 'Finish',
       exact: true,
@@ -28,42 +29,50 @@ export class CheckoutOverviewPage {
   }
 
   async getOverviewLines(): Promise<CheckoutOverviewLine[]> {
-    const overviewItems = await this.overviewItems.all();
-    return Promise.all(
-      overviewItems.map(async (overviewItem) => ({
+    // Wait for at least one overview product to appear.
+    await this.overviewItems.first().waitFor({
+      state: 'visible',
+    });
+
+    const itemCount = await this.overviewItems.count();
+    const overviewLines: CheckoutOverviewLine[] = [];
+
+    for (let index = 0; index < itemCount; index++) {
+      const overviewItem = this.overviewItems.nth(index);
+
+      overviewLines.push({
         productName: await this.getProductName(overviewItem),
         quantity: await this.getProductQuantity(overviewItem),
         displayedPrice: await this.getDisplayedPrice(overviewItem),
-      })),
-    );
+      });
+    }
+
+    return overviewLines;
   }
 
   async getProductName(overviewItem: Locator): Promise<string> {
     return (
-      await overviewItem
-        .locator('[data-test="inventory-item-name"]')
-        .innerText()
+      await overviewItem.locator('.inventory_item_name').innerText()
     ).trim();
   }
 
   async getDisplayedPrice(overviewItem: Locator): Promise<string> {
     return (
-      await overviewItem
-        .locator('[data-test="inventory-item-price"]')
-        .innerText()
+      await overviewItem.locator('.inventory_item_price').innerText()
     ).trim();
   }
 
   async getProductQuantity(overviewItem: Locator): Promise<number> {
     const quantityText = (
-      await overviewItem.locator('[data-test="item-quantity"]').innerText()
+      await overviewItem.locator('.cart_quantity').innerText()
     ).trim();
+
     const quantity = Number(quantityText);
 
     if (
       quantityText.length === 0 ||
       !Number.isSafeInteger(quantity) ||
-      quantity < 0
+      quantity <= 0
     ) {
       throw new Error('Overview line does not contain a valid quantity.');
     }

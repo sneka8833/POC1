@@ -46,6 +46,8 @@ test('SD-CART-002 — Verify cart details for multiple selected products', async
 
   await inventoryPage.sortByPriceAscending();
 
+  await expect(inventoryPage.productCards.first()).toBeVisible();
+
   const sortedProducts = await inventoryPage.productCards.all();
   expect(sortedProducts.length).toBeGreaterThanOrEqual(2);
 

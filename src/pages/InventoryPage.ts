@@ -14,10 +14,13 @@ export class InventoryPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.productCards = page
-      .getByTestId('inventory-list')
-      .getByTestId('inventory-item');
-    this.sortControl = page.getByRole('combobox', { name: 'Sort products' });
+
+    // Locate product cards using SauceDemo's CSS class.
+    this.productCards = page.locator('.inventory_list .inventory_item');
+
+    this.sortControl = page.getByRole('combobox', {
+      name: 'Sort products',
+    });
   }
 
   getProductByName(productName: string): Locator {
@@ -27,11 +30,15 @@ export class InventoryPage {
   }
 
   async getProductName(product: Locator): Promise<string> {
-    return (await product.getByTestId('inventory-item-name').innerText()).trim();
+    return (
+      await product.locator('.inventory_item_name').innerText()
+    ).trim();
   }
 
   async getProductPrice(product: Locator): Promise<string> {
-    return (await product.getByTestId('inventory-item-price').innerText()).trim();
+    return (
+      await product.locator('.inventory_item_price').innerText()
+    ).trim();
   }
 
   async sortByNameAscending(): Promise<void> {
@@ -52,7 +59,10 @@ export class InventoryPage {
 
   async addProductToCart(productName: string): Promise<void> {
     await this.getProductByName(productName)
-      .getByRole('button', { name: 'Add to cart', exact: true })
+      .getByRole('button', {
+        name: 'Add to cart',
+        exact: true,
+      })
       .click();
   }
 

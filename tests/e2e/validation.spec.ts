@@ -64,6 +64,8 @@ async function reachCheckoutInformation({
     password: standardAccount.password,
   });
 
+  await expect(inventoryPage.productCards.first()).toBeVisible();
+
   const products = await inventoryPage.productCards.all();
   expect(products.length).toBeGreaterThan(0);
 
