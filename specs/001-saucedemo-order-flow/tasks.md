@@ -208,3 +208,16 @@ Contributor C: T022 -> T023 (tests/e2e/validation.spec.ts)
   requested product.
 - Browser matrix, demo account scope, required checkout fields, and error expectations
   follow `spec.md`; do not add unapproved app behavior.
+
+## Requirement Change: Customer Rating Sort
+
+**Purpose**: Demonstrate the newly requested customer-rating descending sort while preserving the existing SauceDemo automation.
+
+- [x] RC001 Update FR-004 in `specs/001-saucedemo-order-flow/spec.md` to include customer-rating descending sorting.
+- [x] RC002 Create a separate local demo application in `demo/rating-sort.html` because the public SauceDemo application does not provide customer ratings.
+- [x] RC003 Create an automated Playwright test in `tests/e2e/rating-sort.spec.ts`.
+- [x] RC004 Add the new scenario and manual test case to the QA documentation.
+- [x] RC005 Update both requirement traceability documents to map the new scenario and record partial coverage.
+- [x] RC006 Update `plan.md` to document the requirement change and local demo limitation.
+- [x] RC007 Execute the new rating-sort test across Chromium, Firefox, and WebKit and record the results.
+- [x] RC008 Run regression tests for the existing SauceDemo sorting functionality.

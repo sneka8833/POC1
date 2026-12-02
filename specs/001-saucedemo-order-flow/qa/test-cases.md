@@ -52,3 +52,28 @@ remain excluded because removal is not an approved requirement.
 - Empty login fields, postal-code format/length rules, and tax calculation rules are
   not asserted because the specification defines no expected behavior for them.
 - No Playwright scripts are included.
+
+### TC-NEW-001 – Verify customer rating sorting (highest to lowest)
+
+**Requirement ID:** FR-004
+
+**Test Type:** Functional Testing
+
+**Priority:** High
+
+**Precondition:** Product listing contains products with different customer ratings.
+
+| Step | Test Action | Expected Result |
+|---|---|---|
+| 1 | Open the product listing page. | Product listing should be displayed. |
+| 2 | Open the sorting dropdown. | Available sorting options should be displayed. |
+| 3 | Select Customer Rating (high to low). | Products should be sorted by rating in descending order. |
+| 4 | Verify the displayed product ratings. | Highest-rated products should appear first, followed by lower-rated products. |
+
+**Test Status:** Executed successfully in the local demo using Playwright.
+
+**Automation Candidate:** Yes
+
+**Automation File:** `tests/e2e/rating-sort.spec.ts`
+
+**Note:** This test is demonstrated using the local rating-sort application, not the actual SauceDemo website.
