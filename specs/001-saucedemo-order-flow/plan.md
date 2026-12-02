@@ -179,7 +179,7 @@ artifacts.
 ### 4. Scenario Coverage
 
 - **Positive**: sign in as the standard demo account; verify the inventory; exercise
-  all four name/price sort orders; add one and two products; compare cart lines; enter
+  all four existing name/price sort orders; demonstrate the new customer-rating descending sort in a separate local demo application; add one and two products; compare cart lines; enter
   checkout information; compare the overview; finish and verify confirmation.
 - **Negative**: reject the locked-out account and a mismatched password; submit checkout
   with required fields missing individually and together; verify visible errors and
@@ -196,7 +196,7 @@ artifacts.
 | Requirement | Planned scenario coverage |
 |---|---|
 | FR-001–FR-002 | Valid login, locked-account rejection, and mismatched-password rejection |
-| FR-003–FR-004 | Product listing and all four sort directions, including price boundaries and ties |
+| FR-003–FR-004 | Product listing and existing name/price sorting on SauceDemo; demonstrate customer-rating descending sorting in a separate local demo |
 | FR-005–FR-006 | Add one or two distinct products; reconcile badge, cart lines, quantities, and prices |
 | FR-007 | Required checkout fields and missing-field precedence |
 | FR-008–FR-009 | Overview reconciliation, order completion, confirmation, and empty cart |
@@ -244,7 +244,9 @@ scenario organization changes.
 - Review every requirement change for its affected acceptance criteria, FR identifiers,
   scenario IDs, test data, page objects, and browser coverage.
 - Update the specification and traceability map first; then update affected test cases,
-  fixtures, and page-object actions. Review related requirements for regressions.
+  fixtures, page objects, and automation scripts. For requirements unavailable in the
+  public demo application, use a separate local demo and clearly record that limitation.
+  Review related requirements for regressions.
 - Record impact, risk, changed tests, and required regression scope in the change or
   defect record. Require review of both the specification change and automation change.
 - Maintain a traceability map from FR-001 through FR-011 to scenarios and test files.

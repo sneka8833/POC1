@@ -86,3 +86,24 @@ that defines single-item removal, last-item removal, and cart-indicator behavior
   skipped tests must be reported separately and never counted as passed.
 - These are test scenarios only; no Playwright scripts or implementation files are
   generated.
+
+### SD-CAT-NEW-001 – Sort products by customer rating (highest to lowest)
+
+**Requirement:** FR-004
+
+**Scenario:** Verify that the product listing supports sorting by customer rating in descending order.
+
+**Precondition:** The product listing contains products with different customer ratings.
+
+**Test Steps:**
+1. Open the product listing.
+2. Select Customer Rating (high to low) from the sorting dropdown.
+3. Observe the displayed product order.
+
+**Expected Result:**
+- The product listing must be sorted by customer rating from highest to lowest.
+- Products with higher ratings must appear before products with lower ratings.
+
+**Automation Status:** Automated in the local rating-sort demo using Playwright.
+
+**Test File:** `tests/e2e/rating-sort.spec.ts`
