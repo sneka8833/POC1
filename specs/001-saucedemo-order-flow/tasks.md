@@ -201,7 +201,7 @@ Contributor C: T022 -> T023 (tests/e2e/validation.spec.ts)
 
 ## Notes
 
-- Every task is unchecked; this command creates the task plan but does not execute it.
+- All tasks T001-T028 are marked complete based on the implementation and validation work recorded in this project.
 - `[P]` tasks use separate files and have no dependency on incomplete tasks.
 - `[US1]`, `[US2]`, and `[US3]` map to the prioritized stories in `spec.md`.
 - The story scenarios are test implementation work because end-to-end automation is the

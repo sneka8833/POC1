@@ -86,73 +86,53 @@ npx.cmd playwright show-report
 
 ## Verified Validation Results
 
-**Validation date:** 2026-12-01
+**Validation date:** 2026-12-02
 
 ### Five consecutive full-suite runs
 
 The complete Playwright suite was executed five consecutive times using:
 
-```powershell
-npx.cmd playwright test --workers=1
-```
+`npx.cmd playwright test --workers=1`
 
-Each run reported 57 tests across the configured browser projects.
+Each run executed 57 tests across Chromium, Firefox, and WebKit.
 
 | Run | Passed | Skipped | Failed |
 |---|---:|---:|---:|
-| Run 1 | 20 | 37 | 0 |
-| Run 2 | 20 | 37 | 0 |
-| Run 3 | 20 | 37 | 0 |
-| Run 4 | 20 | 37 | 0 |
-| Run 5 | 20 | 37 | 0 |
-| **Total** | **100** | **185** | **0** |
+| Run 1 | 54 | 3 | 0 |
+| Run 2 | 54 | 3 | 0 |
+| Run 3 | 54 | 3 | 0 |
+| Run 4 | 54 | 3 | 0 |
+| Run 5 | 54 | 3 | 0 |
+| **Total executions** | **270** | **15** | **0** |
 
-All five consecutive acceptance runs completed without failures.
+All five runs completed without failures.
 
-The skipped tests are reflected in the Playwright results. Some scenarios are
-intentionally restricted to specific browsers through test skip annotations.
-For example, the checkout validation scenarios and catalog/cart scenarios have
-Chromium-only restrictions. Skipped tests are not counted as passed tests.
+The three skipped tests represent the locked-out account scenario, which remains skipped in each browser project until an approved locked-out account fixture is available. Skipped tests are not counted as passed.
 
-### WebKit purchase journey retest
+### Earlier targeted purchase journey retests
 
-An intermittent failure was observed in:
+- Chromium purchase journey repeated five times: 5 passed.
+- WebKit purchase journey repeated five times: 5 passed.
 
-`SD-CROSS-001 - Complete the successful purchase journey`
+### Historical intermittent WebKit timeout
 
-**Observed failure:** The test timed out while waiting for cart items on the checkout
-overview page. The failure snapshot showed that the application was still on the
-checkout information page, with the First Name field empty.
+An intermittent timeout was previously observed in `SD-CROSS-001 - Complete the successful purchase journey`.
 
-**Investigation performed:**
+The test timed out while waiting for cart items on the checkout overview page. The failure snapshot showed the application still on the checkout information page, with the First Name field empty.
 
-- Reviewed `CheckoutInformationPage.ts` and its field-fill method.
-- Verified the checkout test data (`Test`, `User`, `12345`).
-- Reviewed the checkout fixture in `src/fixtures/test.ts`.
-- Added assertions to verify that the checkout fields contain the expected values
-  after filling them.
+Investigation included reviewing the checkout page object, test data, and fixture. Assertions were added to verify that checkout fields contain the expected values after filling them.
 
-No deterministic root cause was established from the investigation.
+No deterministic root cause was established.
 
-**Retest results:**
+An earlier full-suite attempt also experienced a Firefox page-setup timeout. This did not recur during the latest five full-suite runs.
 
-- Targeted Chromium purchase journey repeated five times: 5 passed.
-- Targeted WebKit purchase journey repeated five times: 5 passed.
-- Five consecutive final full-suite runs: 100 passed, 185 skipped, 0 failed.
+### Remaining issues and limitations
 
-An earlier full-suite attempt also experienced a Firefox page-setup timeout.
-The isolated Firefox validation test was subsequently skipped as expected because
-that scenario is restricted to Chromium.
-
-### Remaining issues
-
-- No failures occurred in the final five consecutive full-suite runs.
-- The intermittent WebKit timeout did not recur during the five targeted WebKit
-  retests or the final five full-suite runs.
-- The root cause of the intermittent WebKit timeout has not been conclusively
-  established.
-- The configured skipped tests remain skipped. Their conditions should be reviewed
-  before expanding browser coverage.
+- The latest five full-suite runs completed with zero failures.
+- The earlier intermittent WebKit timeout did not recur in the latest five full-suite runs.
+- Its root cause has not been conclusively established.
+- The locked-out account scenario remains skipped until an approved test account fixture is available.
+- Skipped tests must continue to be reported separately from passed tests.
 
 ## Failure Follow-Up
 
