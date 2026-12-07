@@ -4,16 +4,23 @@ export default defineConfig({
   testDir: './tests',
   outputDir: 'test-results',
   retries: process.env.CI ? 1 : 0,
+
   reporter: [
     ['html', { outputFolder: 'playwright-report', open: 'never' }],
     ['json', { outputFile: 'test-results/results.json' }],
   ],
+
   use: {
     baseURL: 'https://www.saucedemo.com/',
     viewport: { width: 1280, height: 720 },
+    headless: false,
+    launchOptions: {
+      slowMo: 1000,
+    },
     screenshot: 'only-on-failure',
     trace: 'on-first-retry',
   },
+
   projects: [
     {
       name: 'chromium',

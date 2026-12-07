@@ -1,5 +1,10 @@
 import { test, expect } from '../../src/fixtures/test.js';
 
+// Keeps important screens visible for 2 seconds during the demo.
+const demoPause = async (page: import('@playwright/test').Page) => {
+  await page.waitForTimeout(2000);
+};
+
 test('SD-LOGIN-001 — Verify valid credentials reach the product listing', async ({
   page,
   loginPage,
@@ -86,12 +91,21 @@ test('SD-CROSS-001 — Complete the successful purchase journey', async ({
   standardAccount,
   checkoutData,
 }) => {
+  // Allow more time for the slower demo execution.
+  test.setTimeout(90000);
+
+  // Stage 1: Login page
   await page.goto('/');
+  await demoPause(page);
 
   await loginPage.signIn({
     username: standardAccount.username,
     password: standardAccount.password,
   });
+
+  // Stage 2: Product listing
+  await expect(inventoryPage.productCards.first()).toBeVisible();
+  await demoPause(page);
 
   await inventoryPage.sortByPriceAscending();
 
@@ -113,7 +127,10 @@ test('SD-CROSS-001 — Complete the successful purchase journey', async ({
     await inventoryPage.addProductToCart(productName);
   }
 
+  // Stage 3: Shopping cart
   await cartPage.cartBadge.click();
+  await demoPause(page);
+
   expect(await cartPage.getCartBadgeCount()).toBe(2);
 
   const cartLines = await cartPage.getCartLines();
@@ -129,9 +146,15 @@ test('SD-CROSS-001 — Complete the successful purchase journey', async ({
     expect(cartLine?.displayedPrice).toBe(selectedProduct.displayedPrice);
   }
 
+  // Stage 4: Checkout information
   await cartPage.goToCheckout();
+  await demoPause(page);
+
   await checkoutInformationPage.enterCheckoutInformation(checkoutData);
   await checkoutInformationPage.continue();
+
+  // Stage 5: Order overview
+  await demoPause(page);
 
   const overviewLines = await checkoutOverviewPage.getOverviewLines();
   expect(overviewLines).toHaveLength(2);
@@ -155,11 +178,15 @@ test('SD-CROSS-001 — Complete the successful purchase journey', async ({
   await expect(page.getByText(/^Tax:/)).toBeVisible();
   await expect(page.getByText(/^Total:/)).toBeVisible();
 
+  // Stage 6: Finish order
   await checkoutOverviewPage.finishOrder();
 
   await expect(orderConfirmationPage.confirmationMessage).toBeVisible();
+  await demoPause(page);
+
   expect(await orderConfirmationPage.getConfirmationMessage()).toBe(
     'Thank you for your order!',
   );
+
   expect(await orderConfirmationPage.getCartBadgeCount()).toBe(0);
 });
