@@ -15,8 +15,8 @@ export default defineConfig({
     viewport: { width: 1280, height: 720 },
     headless: !process.env.CI,
     launchOptions: {
-      slowMo: 1000,
-    },
+    slowMo: process.env.CI ? 0 : 1000,
+  },
     screenshot: 'only-on-failure',
     trace: 'on-first-retry',
   },
