@@ -35,6 +35,7 @@ jobs:
         id: test
         run: npm run test:chromium
         env:
+          CI: true
           SAUCEDEMO_USERNAME: ${{ secrets.SAUCEDEMO_USERNAME }}
           SAUCEDEMO_PASSWORD: ${{ secrets.SAUCEDEMO_PASSWORD }}
 
@@ -115,6 +116,7 @@ jobs:
         id: test
         run: npm run test:firefox
         env:
+          CI: true
           SAUCEDEMO_USERNAME: ${{ secrets.SAUCEDEMO_USERNAME }}
           SAUCEDEMO_PASSWORD: ${{ secrets.SAUCEDEMO_PASSWORD }}
 
@@ -195,6 +197,7 @@ jobs:
         id: test
         run: npm run test:webkit
         env:
+          CI: true
           SAUCEDEMO_USERNAME: ${{ secrets.SAUCEDEMO_USERNAME }}
           SAUCEDEMO_PASSWORD: ${{ secrets.SAUCEDEMO_PASSWORD }}
 
