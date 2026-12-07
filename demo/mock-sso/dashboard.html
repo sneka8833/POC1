@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QA Demo - Dashboard</title>
+</head>
+<body>
+  <h1>Welcome to the QA Demo Application!</h1>
+
+  <h2>SSO Login Successful</h2>
+
+  <p>You have successfully completed the simulated SSO login flow.</p>
+
+  <p id="user-email"></p>
+
+  <a href="/logout">Logout</a>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const email = params.get('email');
+
+    document.getElementById('user-email').textContent =
+      email ? `Logged in as: ${email}` : 'Demo user';
+  </script>
+</body>
+</html>
