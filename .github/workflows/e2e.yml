@@ -30,11 +30,11 @@ jobs:
 
       - name: Install Chromium and system dependencies
         run: npx playwright install --with-deps chromium
-
       - name: Run Chromium tests
         id: test
         run: npm run test:chromium
         env:
+          CI: true
           SAUCEDEMO_USERNAME: ${{ secrets.SAUCEDEMO_USERNAME }}
           SAUCEDEMO_PASSWORD: ${{ secrets.SAUCEDEMO_PASSWORD }}
 
@@ -110,11 +110,11 @@ jobs:
 
       - name: Install Firefox and system dependencies
         run: npx playwright install --with-deps firefox
-
       - name: Run Firefox tests
         id: test
         run: npm run test:firefox
         env:
+          CI: true
           SAUCEDEMO_USERNAME: ${{ secrets.SAUCEDEMO_USERNAME }}
           SAUCEDEMO_PASSWORD: ${{ secrets.SAUCEDEMO_PASSWORD }}
 
@@ -190,11 +190,11 @@ jobs:
 
       - name: Install WebKit and system dependencies
         run: npx playwright install --with-deps webkit
-
       - name: Run WebKit tests
         id: test
         run: npm run test:webkit
         env:
+          CI: true
           SAUCEDEMO_USERNAME: ${{ secrets.SAUCEDEMO_USERNAME }}
           SAUCEDEMO_PASSWORD: ${{ secrets.SAUCEDEMO_PASSWORD }}
 

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Rating Sort Demo</title>
+</head>
+<body>
+  <h1>Product Listing</h1>
+
+  <label for="sort">Sort products:</label>
+  <select id="sort">
+    <option value="default">Default</option>
+    <option value="rating-desc">Customer Rating (high to low)</option>
+  </select>
+
+  <div id="products">
+    <div class="product" data-rating="3.5">
+      <h2>Backpack</h2>
+      <p>Rating: <span class="rating">3.5</span></p>
+    </div>
+
+    <div class="product" data-rating="4.8">
+      <h2>Bike Light</h2>
+      <p>Rating: <span class="rating">4.8</span></p>
+    </div>
+
+    <div class="product" data-rating="4.2">
+      <h2>T-Shirt</h2>
+      <p>Rating: <span class="rating">4.2</span></p>
+    </div>
+
+    <div class="product" data-rating="4.6">
+      <h2>Jacket</h2>
+      <p>Rating: <span class="rating">4.6</span></p>
+    </div>
+  </div>
+
+  <script>
+    const productsContainer = document.getElementById('products');
+    const sortControl = document.getElementById('sort');
+    const originalProducts = Array.from(
+      productsContainer.querySelectorAll('.product')
+    );
+
+    sortControl.addEventListener('change', () => {
+      const products = [...originalProducts];
+
+      if (sortControl.value === 'rating-desc') {
+        products.sort((a, b) =>
+          Number(b.dataset.rating) - Number(a.dataset.rating)
+        );
+      }
+
+      products.forEach(product => productsContainer.appendChild(product));
+    });
+  </script>
+</body>
+</html>

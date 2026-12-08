@@ -123,9 +123,10 @@ information with required fields missing one at a time.
   unauthenticated and display a sign-in error.
 - **FR-003**: The product listing MUST expose each available product's name, displayed
   price, and an action to add that product to the cart.
-- **FR-004**: The product listing MUST support the displayed sort choices: name
-  ascending, name descending, price ascending, and price descending. The resulting order
-  MUST match the selected key and direction; equal-key items may appear in either order.
+- **FR-004**: The product listing MUST support the displayed sort choices:
+  name ascending, name descending, price ascending, price descending, and
+  customer rating descending. The resulting order MUST match the selected
+  key and direction; equal-key items may appear in either order.
 - **FR-005**: A shopper MUST be able to add selected products to the cart. For the
   distinct products selected in this specification, the cart indicator MUST reflect the
   number of selected products.
