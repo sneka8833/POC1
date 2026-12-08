@@ -30,7 +30,6 @@ jobs:
 
       - name: Install Chromium and system dependencies
         run: npx playwright install --with-deps chromium
-
       - name: Run Chromium tests
         id: test
         run: npm run test:chromium
@@ -111,7 +110,6 @@ jobs:
 
       - name: Install Firefox and system dependencies
         run: npx playwright install --with-deps firefox
-
       - name: Run Firefox tests
         id: test
         run: npm run test:firefox
@@ -192,7 +190,6 @@ jobs:
 
       - name: Install WebKit and system dependencies
         run: npx playwright install --with-deps webkit
-
       - name: Run WebKit tests
         id: test
         run: npm run test:webkit

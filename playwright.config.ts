@@ -2,6 +2,12 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
+  webServer: {
+  command: 'node demo/mock-sso/server.js',
+  url: 'http://localhost:3000/login',
+  reuseExistingServer: !process.env.CI,
+  timeout: 30 * 1000,
+},
   outputDir: 'test-results',
   retries: process.env.CI ? 1 : 0,
 
