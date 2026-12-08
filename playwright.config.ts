@@ -13,7 +13,7 @@ export default defineConfig({
   use: {
     baseURL: 'https://www.saucedemo.com/',
     viewport: { width: 1280, height: 720 },
-    headless: !process.env.CI,
+    headless: Boolean(process.env.CI),
     launchOptions: {
     slowMo: process.env.CI ? 0 : 1000,
   },
